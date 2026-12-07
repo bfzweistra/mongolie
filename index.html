@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mijn reis naar Mongolië</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: strak en modern (B) met een vleugje goud-zijde (A); eerlijk, enthousiast, 14 jaar
+   IDEA: een chique reisdagboek-poster: groot cijfer, rustige lijnen, gouden horizon
+   PICTURE: steppe-heuvels met gouden zon en een ger, in zachte zijde-gradiënten
+   COLOUR and TYPE: crème/zand, donker espresso, goud accent; Jost licht voor titels, Inter voor tekst
+   LAYOUT: hero, grote cijfers + balk, verhaal met foto, 2 acties, slot-knop, footer */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6f1e7,#17130e);--bg2:light-dark(#ece4d4,#211b14);--card:light-dark(#fbf8f2,#1d1812);
+ --ink:light-dark(#2a2118,#f1e8d8);--soft:light-dark(#6f6253,#b9ab95);
+ --gold:light-dark(#a8812f,#d6b064);--gold2:light-dark(#d9bb73,#8f6d2c);--line:light-dark(#d8ccb6,#3a3024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html[data-lang=nl] .en,html[data-lang=en] .nl{display:none}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;font-weight:300;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h3{font-size:22px;font-weight:400}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(44px,7vw,96px) max(5vw,18px)}
+.small{font-size:14px;color:var(--soft)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,18px)}
+.logo{font-family:Jost,sans-serif;font-size:20px;font-weight:400;text-decoration:none;letter-spacing:.02em}
+.logo b{color:var(--gold);font-weight:500}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{font:500 14px Inter,sans-serif;min-width:48px;min-height:38px;border:0;border-radius:99px;background:none;color:var(--soft);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* knoppen */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:4px;font:600 17px Inter,sans-serif;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.main{background:linear-gradient(120deg,#8c6a24,#c9a24f 45%,#e9d08e 60%,#b08936);color:#fffaf0;box-shadow:0 8px 24px -10px #8c6a24}
+.btn.main:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px #8c6a24}
+.btn.ghost{border:1px solid var(--ink);color:var(--ink)}
+.btn.big{min-height:64px;font-size:19px;padding:0 40px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);margin:22px 0 30px}
+.kicker{font-size:15px;color:var(--gold);font-weight:500;margin-bottom:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.scene{position:relative;width:100%;aspect-ratio:4/5;max-height:600px;border-radius:999px 999px 6px 6px;overflow:hidden;background:var(--bg2);outline:1px solid var(--gold);outline-offset:10px;margin:12px 0 48px}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero{padding-bottom:clamp(44px,7vw,96px)}
+.pano{position:relative;margin-top:8px;aspect-ratio:16/6;border-radius:6px;overflow:hidden;outline:1px solid var(--gold);outline-offset:8px;background:var(--bg2)}
+.pano img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+@media(max-width:600px){.pano{aspect-ratio:4/3}}
+/* cijfers */
+.stats{background:var(--bg2)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:34px 0 30px}
+.num{border-top:1px solid var(--line);padding-top:16px}
+.num strong{display:block;font:300 clamp(40px,5.4vw,64px)/1 Jost,sans-serif;white-space:nowrap}
+.num strong.g{color:var(--gold)}
+.num span{font-size:14px;color:var(--soft)}
+.bar{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#a8812f,#e3c77f,#b8913d);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.barhd{display:flex;justify-content:space-between;font-size:15px;font-weight:500;margin-bottom:10px}.barhd b{color:var(--gold);font-weight:600}
+.bar.thin{height:8px}
+.barlbl{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:var(--soft)}
+/* verhaal */
+.story .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.photo{position:relative;aspect-ratio:4/5;border-radius:220px 220px 6px 6px;overflow:hidden;background:linear-gradient(160deg,var(--bg2),var(--gold2));outline:1px solid var(--gold);outline-offset:10px;margin:12px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--soft);font-size:14px}
+.story p{font-size:18px}
+.sign{font-family:Jost,sans-serif;font-size:22px;color:var(--gold)}
+/* foto's van Mongolie */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.gal figure{margin:0}
+.gal .fr{position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,#f3e7cc,#d9bb73);outline:1px solid var(--line);outline-offset:6px}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:#6f6253;font-size:14px}
+.gal figcaption{margin-top:14px;font-size:15px;color:var(--soft)}
+@media(max-width:700px){.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gal figure:first-child{grid-column:1/-1}.gal figure:first-child .fr{aspect-ratio:4/3}}
+.org{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.org img{width:130px;height:auto;background:#fff;border-radius:50%;padding:8px;box-shadow:0 6px 20px -12px #8c6a24}
+/* acties */
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:34px}
+.act{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:30px}
+.act svg{width:44px;height:44px;margin-bottom:18px;color:var(--gold)}
+.act p{color:var(--soft);margin:10px 0 0}
+.extra{margin-top:20px;padding:18px 22px;border:1px dashed var(--gold);border-radius:6px;color:var(--soft)}
+/* slot */
+.end{text-align:center;background:linear-gradient(135deg,var(--bg2),var(--bg) 50%,var(--bg2))}
+.end p{margin:16px auto 30px;color:var(--soft)}
+footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--soft)}
+@media(max-width:820px){
+ .hero .wrap,.story .wrap{grid-template-columns:minmax(0,1fr)}
+ .scene{max-width:420px;margin:12px auto 40px}
+ .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .acts{grid-template-columns:minmax(0,1fr)}
+ .photo{max-width:380px;margin:12px auto}
+}
+@media(max-width:600px){.btns .btn{flex:1 1 100%}.btn.big{width:100%;padding:0 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i,.btn{transition:none}.scene img{animation:none!important}}
+.scene img{animation:zoom 2.4s ease-out both}
+@keyframes zoom{from{transform:scale(1.08);opacity:.4}}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="wrap">
+  <a class="logo" href="#top">Missie <b>Mongolië</b></a>
+  <div class="lang" role="group" aria-label="Taal / Language">
+   <button id="bNL" aria-pressed="true">NL</button>
+   <button id="bEN" aria-pressed="false">EN</button>
+  </div>
+ </div>
+</nav>
+
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <div class="kicker"><span class="nl">Zomer 2027 · wereldburgerstage · 14 jaar</span><span class="en">Summer 2027 · global citizenship trip · age 14</span></div>
+   <h1><span class="nl">Mijn reis naar Mongolië</span><span class="en">My trip to Mongolia</span></h1>
+   <p class="lead"><span class="nl">In de zomer van 2027 ga ik kinderen helpen op scholen in Mongolië. Help jij mee om dat mogelijk te maken?</span><span class="en">In the summer of 2027 I'm going to help children at schools in Mongolia. Will you help me make it happen?</span></p>
+   <div class="btns">
+    <a class="btn main" href="https://donatie.global-exploration.nl/sponsor/GE-4171?back=true&amp;donation=true" target="_blank" rel="noopener"><span class="nl">Steun mijn reis</span><span class="en">Support my trip</span> →</a>
+    <a class="btn ghost" href="#verhaal"><span class="nl">Lees mijn verhaal</span><span class="en">Read my story</span></a>
+   </div>
+  </div>
+  <div class="scene"><img src="mongolie2.jpg" alt="Gers (Mongoolse tenten) in het avondlicht"></div>
+ </div>
+ <div class="wrap"><div class="pano"><img src="mongolie1.jpg" alt="Steppe met geiten, gers en een besneeuwde berg in Mongolië"></div></div>
+</header>
+
+<section class="band stats" id="teller">
+ <div class="wrap">
+  <h2><span class="nl">Al <span class="pct1"></span> van mijn eerste doel gehaald</span><span class="en"><span class="pct1"></span> of my first goal reached</span></h2>
+  <div class="nums">
+   <div class="num"><strong class="g" id="nGot"></strong><span class="nl">opgehaald</span><span class="en">raised</span></div>
+   <div class="num"><strong id="nStep"></strong><span class="nl">eerste doel, vóór 1 januari</span><span class="en">first goal, by 1 January</span></div>
+   <div class="num"><strong id="nGoal"></strong><span class="nl">totale doel</span><span class="en">total goal</span></div>
+   <div class="num"><strong id="nDays"></strong><span class="nl">dagen tot 1 januari</span><span class="en">days until 1 January</span></div>
+  </div>
+  <div class="barhd"><span class="nl">Eerste doel</span><span class="en">First goal</span> <b class="pct1"></b></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar1"><i></i></div>
+  <div class="barlbl"><span>€0</span><span id="lblStep"></span></div>
+  <div class="barhd" style="margin-top:26px"><span class="nl">Totale doel</span><span class="en">Total goal</span> <b class="pct2"></b></div>
+  <div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar2"><i></i></div>
+  <div class="barlbl"><span>€0</span><span id="lblGoal"></span></div>
+ </div>
+</section>
+
+<section class="band story" id="verhaal">
+ <div class="wrap">
+  <div class="photo">
+   <div class="ph"><span class="nl">Hier komt mijn foto<br>(profielfoto.jpg)</span><span class="en">My photo goes here<br>(profielfoto.jpg)</span></div>
+   <img src="profielfoto.jpg" alt="Foto van Brigitte" style="object-position:center top" onerror="this.remove()">
+  </div>
+  <div>
+   <h2 style="margin-bottom:24px"><span class="nl">Mijn verhaal</span><span class="en">My story</span></h2>
+   <p class="nl">Hoi! Ik ben 14 en in de zomer van 2027 ga ik naar Mongolië! Ik wil een heel ander land en een nieuwe cultuur ontdekken, nieuwe mensen ontmoeten en zien hoe zij leven. Samen met mijn groep ga ik kinderen helpen op scholen en loop ik mijn wereldburgerstage. Best spannend, zo ver van huis! Ik hoop dat het een ervaring wordt die ik nooit vergeet. Help je mee?</p>
+   <p class="en">Hi! I'm 14 years old and in the summer of 2027 I'm going to Mongolia! I want to discover a completely different country and culture, meet new people and see how they live. Together with my group, I'll help children at schools and do my global citizenship internship. It's pretty exciting to be so far from home! I hope it will be an experience I'll never forget. Will you help me get there?</p>
+   <div class="sign"><span class="nl">Liefs, Brigitte</span><span class="en">Love, Brigitte</span></div>
+  </div>
+ </div>
+</section>
+
+
+<section class="band end">
+ <div class="wrap">
+  <h2><span class="nl">Help je mij naar Mongolië?</span><span class="en">Will you help me get to Mongolia?</span></h2>
+  <p><span class="nl">Elk bedrag helpt, groot of klein. Dankjewel!</span><span class="en">Every amount helps, big or small. Thank you!</span></p>
+  <a class="btn main big" href="https://donatie.global-exploration.nl/sponsor/GE-4171?back=true&amp;donation=true" target="_blank" rel="noopener"><span class="nl">Steun mijn reis</span><span class="en">Support my trip</span> →</a>
+  <div class="org"><span class="nl">Mijn reis gaat via</span><span class="en">My trip is organised by</span>
+   <a href="https://donatie.global-exploration.nl/sponsor/GE-4171?back=true&amp;donation=true" target="_blank" rel="noopener"><img src="global-exploration.png" alt="Global Exploration"></a></div>
+ </div>
+</section>
+
+<footer><span class="nl">Gemaakt door mij, met hulp van Claude · Doneren gaat veilig via Global Exploration</span><span class="en">Made by me, with help from Claude · Donations go safely through Global Exploration</span></footer>
+
+<script>
+{
+ // === PAS HIER JE BEDRAGEN AAN ===
+ const OPGEHAALD = 230;   // zoveel heb je al
+ const TUSSENDOEL = 550;  // eerste doel, vóór 1 januari
+ const DOEL = 2050;       // totale sponsorgeld
+ const DEADLINE = new Date(2027, 0, 1); // 1 januari 2027
+
+ const eur = n => '€' + n.toLocaleString('nl-NL');
+ const pc = (a, b) => Math.min(100, Math.round(a / b * 100));
+ const p1 = pc(OPGEHAALD, TUSSENDOEL), p2 = pc(OPGEHAALD, DOEL);
+ const days = Math.max(0, Math.ceil((DEADLINE - new Date()) / 864e5));
+ const set = (id, t) => document.getElementById(id).textContent = t;
+ set('nGot', eur(OPGEHAALD)); set('nStep', eur(TUSSENDOEL)); set('nGoal', eur(DOEL));
+ set('nDays', days); set('lblStep', eur(TUSSENDOEL)); set('lblGoal', eur(DOEL));
+ document.querySelectorAll('.pct1').forEach(e => e.textContent = p1 + '%');
+ document.querySelectorAll('.pct2').forEach(e => e.textContent = p2 + '%');
+ [['bar1', p1], ['bar2', p2]].forEach(([id, v]) => {
+  const b = document.getElementById(id);
+  b.setAttribute('aria-valuenow', v);
+  requestAnimationFrame(() => setTimeout(() => b.firstElementChild.style.width = v + '%', 150));
+ });
+
+ const setLang = l => {
+  document.documentElement.dataset.lang = l;
+  document.documentElement.lang = l;
+  document.getElementById('bNL').setAttribute('aria-pressed', l === 'nl');
+  document.getElementById('bEN').setAttribute('aria-pressed', l === 'en');
+  document.title = l === 'nl' ? 'Mijn reis naar Mongolië' : 'My trip to Mongolia';
+  try { localStorage.setItem('taal', l); } catch (e) {}
+ };
+ document.getElementById('bNL').onclick = () => setLang('nl');
+ document.getElementById('bEN').onclick = () => setLang('en');
+ let start = 'nl';
+ try { start = localStorage.getItem('taal') || ((navigator.language || '').startsWith('nl') ? 'nl' : 'en'); } catch (e) {}
+ setLang(start);
+}
+</script>
+</body>
+</html>
